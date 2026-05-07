@@ -958,8 +958,12 @@
                 }
                 .vip-slider {
                     display: flex; gap: 20px; transition: transform 0.5s ease;
-                    padding: 20px;
+                    padding: 20px; overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth;
                 }
+                .vip-slider::-webkit-scrollbar { height: 4px; }
+                .vip-slider::-webkit-scrollbar-track { background: transparent; }
+                .vip-slider::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+                .vip-slider { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent; }
                 .vip-slide {
                     min-width: 320px; max-width: 100%; flex: 0 0 320px; position: relative; border-radius: 14px; overflow: hidden;
                     background: #111116;
