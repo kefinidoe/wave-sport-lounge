@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Wave Sports Lounge | Kerugoya</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-Dr1ebiYF.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-Dr1ebiYF.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-Dr1ebiYF.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="logo-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -243,14 +243,18 @@
         .mobile-menu {
             position: fixed; inset: 0; background: var(--bg); z-index: 99;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 40px; transform: translateX(100%); transition: transform 0.5s ease-in-out;
+            gap: 24px; padding: 60px 20px; transform: translateX(100%); transition: transform 0.5s ease-in-out;
         }
         .mobile-menu.open { transform: translateX(0); }
         .mobile-menu a {
-            font-family: var(--font-editorial); font-size: 3rem; font-style: italic;
-            opacity: 0; transform: translateX(20px); transition: 0.4s ease-out;
+            font-family: var(--font-editorial); font-size: 1.8rem; font-style: italic;
+            line-height: 1.2; opacity: 0; transform: translateX(20px); transition: 0.4s ease-out;
+            width: 100%; text-align: center; padding: 0.3em 0;
         }
         .mobile-menu.open a { opacity: 1; transform: translateX(0); }
+        @media (max-width: 480px) {
+            .mobile-menu a { font-size: 1.4rem; }
+        }
 
         /* HERO SECTION */
         .hero {
@@ -435,8 +439,8 @@
             emailjs.init("pJOPcdbjoMYBbgNg_");
         })();
     </script>
-  <script type="module" crossorigin src="/assets/index-BQE-pz6J.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CsS5ajPn.css">
+  <script type="module" crossorigin src="/wave-sport-lounge/assets/index-D_eAUp-r.js"></script>
+  <link rel="stylesheet" crossorigin href="/wave-sport-lounge/assets/index-CsS5ajPn.css">
 </head>
 <bod>
 
@@ -445,7 +449,7 @@
 
     <!-- PRELOADER -->
     <div id="preloader">
-        <img src="/assets/logo-DxJHicEK.png" alt="The Wave Sports Lounge" class="preloader-logo">
+        <img src="logo.png" alt="The Wave Sports Lounge" class="preloader-logo">
         <div class="preloader-welcome">Welcome to The Wave Lounge</div>
         <svg class="wave-svg" viewBox="0 0 100 50">
             <path d="M 0 25 Q 12.5 0, 25 25 T 50 25 T 75 25 T 100 25" />
@@ -456,7 +460,7 @@
     <!-- NAVIGATION -->
     <nav id="navbar">
         <a href="#" class="logo">
-            <img src="/assets/logo-DxJHicEK.png" alt="The Wave Sports Lounge Kerugoya" width="42" height="42" class="logo-img">
+            <img src="logo.png" alt="The Wave Sports Lounge Kerugoya" width="42" height="42" class="logo-img">
             <span class="logo-text">The Wave</span>
         </a>
         <div class="nav-links">
@@ -826,35 +830,35 @@
                             </div>
                         </div>
                         <div class="menu-item reveal-up" style="transition-delay: 0.1s;">
-                           <img src="/assets/wave-wings-bucket-D-A_B4EC.jpg" width="400" alt="Wave Wings Bucket" class="menu-img">
+                           <img src="wave-wings-bucket.jpg" width="400" alt="Wave Wings Bucket" class="menu-img">
                             <div class="menu-info">
                                 <div class="menu-header"><span class="menu-title">Wave Wings Bucket</span></div>
                                 <p class="muted">Crispy wings in signature smoky BBQ glaze.</p>
                             </div>
                         </div>
                         <div class="menu-item reveal-up" style="transition-delay: 0.2s;">
-                            <img src="/assets/grilled-tilapia-CS5C0s6u.jpg" width="400" alt="Grilled Tilapia" class="menu-img">
+                            <img src="grilled-tilapia.jpg" width="400" alt="Grilled Tilapia" class="menu-img">
                             <div class="menu-info">
                                 <div class="menu-header"><span class="menu-title">Grilled Tilapia</span></div>
                                 <p class="muted">Whole tilapia with chips and coleslaw.</p>
                             </div>
                         </div>
                         <div class="menu-item reveal-up" style="transition-delay: 0.3s;">
-                            <img src="/assets/beef-ribs-BwuAhLGG.jpg" width="400" alt="Beef Ribs" class="menu-img">
+                            <img src="beef-ribs.jpg" width="400" alt="Beef Ribs" class="menu-img">
                             <div class="menu-info">
                                 <div class="menu-header"><span class="menu-title">Beef Ribs</span></div>
                                 <p class="muted">Slow-cooked, charcoal-finished, peri-peri glaze.</p>
                             </div>
                         </div>
                         <div class="menu-item reveal-up" style="transition-delay: 0.4s;">
-                            <img src="/assets/rooftop-Platter-DlXXvT3r.jpg" width="400" alt="Rooftop Platter (sharing)" class="menu-img">
+                            <img src="rooftop-Platter.jpg" width="400" alt="Rooftop Platter (sharing)" class="menu-img">
                             <div class="menu-info">
                                 <div class="menu-header"><span class="menu-title">Rooftop Platter (sharing)</span></div>
                                 <p class="muted">Mix of grilled meats, wings, sausages and fries for 4.</p>
                             </div>
                         </div>
                         <div class="menu-item reveal-up" style="transition-delay: 0.4s;">
-                            <img src="/assets/ugali-nyama-CjlAbYWM.jpg" width="400" alt="Ugali Nyama" class="menu-img">
+                            <img src="ugali-nyama.jpg" width="400" alt="Ugali Nyama" class="menu-img">
                             <div class="menu-info">
                                 <div class="menu-header"><span class="menu-title">Ugali Nyama</span></div>
                                 <p class="muted">Stewed meat with ugali and vegetables.</p>
@@ -1237,15 +1241,15 @@
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">The Wave View</div></div>
                 </div>
                 <div class="masonry-item" data-category="food">
-                    <img src="/assets/hennessy-bottles-DVlOwU3z.jpg" alt="Drinks" loading="lazy">
+                    <img src="hennessy-bottles.jpg" alt="Drinks" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Signature Pours</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/assets/martell-w1PazTc9.jpg" alt="Nights" loading="lazy">
+                    <img src="martell.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Bottle Service</div></div>
                 </div>
                 <div class="masonry-item" data-category="vibe">
-                    <img src="/assets/johnnie-walker-Bogax0qU.jpg" alt="Vibe" loading="lazy">
+                    <img src="johnnie-walker.jpg" alt="Vibe" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Premium Nights</div></div>
                 </div>
                 <div class="masonry-item" data-category="food">
@@ -1253,7 +1257,7 @@
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Cocktail Hour</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/assets/djs-naIceeeW.jpg" alt="Nights" loading="lazy">
+                    <img src="djs.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Live DJs</div></div>
                 </div>
                 <div class="masonry-item" data-category="food">
@@ -1281,23 +1285,23 @@
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Nyama Season</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/assets/smoke-walker-CZ03Laa_.jpg" alt="Nights" loading="lazy">
+                    <img src="smoke-walker.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Smoke & Spirit</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/assets/girls-walker-night-B8OtSIAe.jpg" alt="Nights" loading="lazy">
+                    <img src="girls-walker-night.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Girls Night Out</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/assets/event-screen-night-BG9bNgj6.jpg" alt="Nights" loading="lazy">
+                    <img src="event-screen-night.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Event Vibes</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/assets/glenmorangie-neon-j-Zf3yI8.jpg" alt="Nights" loading="lazy">
+                    <img src="glenmorangie-neon.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Neon Glow</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/assets/hennessy-neon-BtfBoAAu.jpg" alt="Nights" loading="lazy">
+                    <img src="hennessy-neon.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Hennessy Nights</div></div>
                 </div>
             </div>
@@ -2039,3 +2043,4 @@
     </script> 
 </body>
 </html>
+
