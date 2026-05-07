@@ -374,3 +374,124 @@ code {
 .btn-submit:active {
     transform: translateY(-1px);
 }
+.dot {
+    height: 8px;
+    width: 8px;
+    background-color: #ff3b3b; /* Red for Live */
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px #ff3b3b;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+/* Make sure grid-container displays as grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Style for the live dot */
+.live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #ff4444;
+    border-radius: 50%;
+    margin-left: 8px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Loading state styling */
+#match-grid .muted {
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 40px;
+}
+/* Add this if you don't have it */
+/* Ensure the container actually has a height */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Put the slider behind everything */
+.slider-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Lowest layer */
+}
+
+/* Darken the images so the gold/white text pops */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+    z-index: 2; /* Middle layer */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3; /* Top layer */
+    max-width: 800px;
+    padding: 20px;
+}
+
+.slider-inner {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+    flex: 0 0 100vw;
+    height: 100vh;
+    /* --- KEY CHANGES START HERE --- */
+    
+    /* 1. Use 'contain' instead of 'cover' to zoom out */
+    background-size: contain; 
+    
+    /* 2. Center the image horizontally and vertically */
+    background-position: center center; 
+    
+    /* 3. Do not repeat the image if it doesn't fill the space */
+    background-repeat: no-repeat; 
+    
+    /* 4. Set a background color for any empty space (letterboxing) */
+    background-color: #000; /* Or var(--dark) if you have that variable */
+    
+    /* --- KEY CHANGES END HERE --- */
+}
+.stat-row {
+    position: absolute;
+    bottom: 40px;
+    z-index: 4;
+    display: flex;
+    gap: 40px;
+}

@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Wave Sports Lounge | Kerugoya</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/logo-icon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="public/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="public/logo-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="public/favicon.png">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +186,7 @@
             display: flex; align-items: center; gap: 18px; text-decoration: none;
             background: transparent;
         }
+        html, body { overflow-x: hidden; }
         .logo-img {
             width: 110px; height: 110px; object-fit: contain; display: block;
             background: transparent;
@@ -207,10 +208,10 @@
         .nav-links { display: flex; gap: 40px; }
         .nav-links a {
             font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em;
-            position: relative; padding-bottom: 4px; color: black;
+            position: relative; padding-bottom: 4px; color: var(--cream);
             transition: color 0.3s;
         }
-        .nav-links a:hover, .nav-links a.active { color: var(--cream); }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
         .nav-links a::after {
             content: ''; position: absolute; left: 0; bottom: 0;
             width: 0%; height: 2px; background: var(--gold);
@@ -253,13 +254,14 @@
 
         /* HERO SECTION */
         .hero {
-            height: 100vh; position: relative; display: flex; flex-direction: column;
+            position: relative; display: flex; flex-direction: column;
             justify-content: center; align-items: center; text-align: center;
-            overflow: hidden;
+            overflow: hidden; min-height: 80vh; padding: 100px 0 80px;
+            max-height: 100vh;
         }
         .hero-bg {
-            position: absolute; inset: -10%; top: -10%; z-index: -1;
-            width: 120%; height: 120%; overflow: hidden;
+            position: absolute; inset: 0; z-index: -1;
+            width: 100%; height: 100%; overflow: hidden;
             will-change: transform;
         }
         .slider-inner {
@@ -267,7 +269,7 @@
         }
         .slider-inner .slide {
             min-width: 100%; height: 100%;
-            background-position: center; background-size: cover; background-repeat: no-repeat;
+            background-position: center center; background-size: 120% auto; background-repeat: no-repeat;
         }
         @keyframes slideAnim {
             0%, 25% { transform: translateX(0); }
@@ -279,24 +281,59 @@
         
         .hero-content { position: relative; z-index: 1; max-width: 900px; padding: 0 20px; }
         .hero-label {
-            font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted);
-            margin-bottom: 24px; display: block; opacity: 0; animation: fadeUp 1s 0s forwards;
+            font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(232,224,208,0.72);
+            margin-bottom: 18px; display: block; opacity: 0; animation: fadeUp 1s 0s forwards;
+        }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 6vw, 5.5rem);
+            letter-spacing: 0.18em;
+            line-height: 0.92;
+            color: var(--cream);
+            text-transform: uppercase;
+            margin: 0;
+            text-shadow: 0 18px 48px rgba(0,0,0,0.28);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s 0.2s forwards;
         }
         .hero h1 span.word { display: inline-block; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s forwards; }
         .hero p {
-            font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted); max-width: 600px; margin: 30px auto;
+            font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: rgba(232,224,208,0.9); max-width: 640px; margin: 24px auto 0;
             opacity: 0; animation: fadeUp 1s 0.8s forwards;
+            line-height: 1.6;
         }
         .hero-btns { display: flex; gap: 20px; justify-content: center; opacity: 0; animation: fadeUp 1s 1.2s forwards; }
+        .hero-btns .btn {
+            padding: 16px 32px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+            border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative; overflow: hidden;
+        }
+        .hero-btns .btn::before {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%); transition: transform 0.6s;
+        }
+        .hero-btns .btn:hover::before { transform: translateX(100%); }
+        .hero-btns .btn-pink { background: linear-gradient(135deg, var(--pink), #ff5a91); }
+        .hero-btns .btn-pink:hover { background: linear-gradient(135deg, var(--gold), #ffb347); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,102,102,0.3); }
+        .hero-btns .btn-ghost { border-color: rgba(232,224,208,0.3); background: rgba(255,255,255,0.05); }
+        .hero-btns .btn-ghost:hover { border-color: var(--teal); background: rgba(0,229,204,0.1); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,204,0.2); }
+        
+        @media (max-width: 768px) {
+            .hero-btns { flex-direction: column; gap: 12px; }
+            .hero-btns .btn { padding: 12px 24px; font-size: 12px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+            .hero-btns .btn:hover { transform: translateY(-1px); }
+        }
         
         @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
         .stat-row {
-            position: absolute; bottom: 80px; width: 100%; display: flex; justify-content: center; gap: 8vw;
-            opacity: 0; transform: translateY(20px); animation: fadeUp 1s 1s forwards; z-index: 1;
+            position: relative; width: 100%; display: flex; justify-content: center; gap: 8vw;
+            margin-top: 40px; opacity: 0; transform: translateY(20px); animation: fadeUp 1s 1.4s forwards; z-index: 1;
         }
         .stat-item { text-align: center; }
-        .stat-val { font-family: var(--font-display); font-size: 48px; color: var(--gold); line-height: 1; }
+        .stat-val { font-family: var(--font-display); font-size: clamp(28px, 4vw, 36px); color: var(--gold); line-height: 1; }
         .stat-lbl { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px; }
 
         .scroll-indicator {
@@ -364,6 +401,7 @@
         .live-panel::before {
             content: ''; position: absolute; inset: 0; border-radius: 4px; padding: 2px;
             background: linear-gradient(45deg, var(--teal), var(--pink), var(--purple), var(--teal));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor; mask-composite: exclude;
             background-size: 300% 300%; animation: gradientBorder 8s ease infinite; pointer-events: none;
@@ -398,14 +436,14 @@
         })();
     </script>
 </head>
-<body>
+<bod>
 
     <!-- CUSTOM CURSOR -->
     <div id="custom-cursor"></div>
 
     <!-- PRELOADER -->
     <div id="preloader">
-        <img src="/logo.png" alt="The Wave Sports Lounge" class="preloader-logo">
+        <img src="public/logo.png" alt="The Wave Sports Lounge" class="preloader-logo">
         <div class="preloader-welcome">Welcome to The Wave Lounge</div>
         <svg class="wave-svg" viewBox="0 0 100 50">
             <path d="M 0 25 Q 12.5 0, 25 25 T 50 25 T 75 25 T 100 25" />
@@ -416,7 +454,7 @@
     <!-- NAVIGATION -->
     <nav id="navbar">
         <a href="#" class="logo">
-            <img src="/logo.png" alt="The Wave Sports Lounge Kerugoya" width="42" height="42" class="logo-img">
+            <img src="public/logo.png" alt="The Wave Sports Lounge Kerugoya" width="42" height="42" class="logo-img">
             <span class="logo-text">The Wave</span>
         </a>
         <div class="nav-links">
@@ -450,49 +488,34 @@
     </div>
 
     <!-- HERO -->
-    <section class="hero" id="home">
-        <div class="hero-bg" id="hero-bg">
-            <div class="slider-inner">
-                <div class="slide" style="background-image: url('/venue-interior-1.jpg');"></div>
-                <div class="slide" style="background-image: url('/venue-interior-2.jpg');"></div>
-                <div class="slide" style="background-image: url('/venue-interior-3.jpg');"></div>
-            </div>
+    <section class="hero">
+    <div class="hero-bg slider-container">
+        <div class="slider-inner">
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
         </div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <span class="hero-label">Kerugoya · Rooftop · Anchor Plaza</span>
-            <h1 id="hero-heading">
-                <!-- Text generated via JS for word staggering -->
-            </h1>
-            <p style="color: rgba(236, 215, 26, 0.753);">Kìrìnyaga's highest sports lounge. Live matches, signature cocktails, nyama choma, and panoramic views — open every hour of every day.</p>
-            <p class="muted" style="margin: 0 auto 30px; font-family: var(--font-editorial); font-style: italic; font-size: 20px; color: var(--gold); opacity: 0; animation: fadeUp 1s 1.4s forwards; max-width: 700px;">"Step into Kìrìnyaga's finest rooftop escape, where every match is a celebration and every view is a masterpiece. Karibu The Wave!"</p>
-            <div class="hero-btns">
-                <a href="#contact" class="btn btn-ghost">Find us tonight</a>
-                <a href="#events" class="btn btn-pink">See what's on</a>
-            </div>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <span class="hero-label">Kerugoya · Rooftop · Anchor Plaza</span>
+        <h1 id="hero-heading">THE WAVE</h1>
+        <p class="hero-description">Kìrìnyaga's highest sports lounge. Live matches, signature cocktails, and panoramic views.</p>
+        
+        <div class="hero-btns">
+            <a href="#contact" class="btn btn-ghost">Find us tonight</a>
+            <a href="#events" class="btn btn-pink">See what's on</a>
         </div>
-        <div class="stat-row">
-            <div class="stat-item">
-                <div class="stat-val" data-target="4.0">0.0</div>
-                <div class="stat-lbl">Google Rating</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-val">24/7</div>
-                <div class="stat-lbl">Hours Open</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-val">6TH</div>
-                <div class="stat-lbl">Floor</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-val">$$</div>
-                <div class="stat-lbl">Price</div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-dot"></div>
-        </div>
-    </section>
+    </div>
+
+    <div class="stat-row">
+        <div class="stat-item"><div class="stat-val">4.0</div><div class="stat-lbl">Rating</div></div>
+        <div class="stat-item"><div class="stat-val">24/7</div><div class="stat-lbl">Hours</div></div>
+        <div class="stat-item"><div class="stat-val">6TH</div><div class="stat-lbl">Floor</div></div>
+    </div>
+</section>
 
     <!-- TICKERS -->
     <div class="ticker-wrap">
@@ -707,7 +730,12 @@
             </div>
         </div>
     </section>
-
+<section id="events">
+    <h2 class="display-font">Live <span class="gold-text">Matches</span></h2>
+   <div id="match-grid" class="match-grid">
+    <!-- Matches will be loaded here -->
+</div>
+</section>
     <!-- MENU (TABBED) -->
     <section class="section-padding" id="menu">
         <div class="container relative">
@@ -796,31 +824,38 @@
                             </div>
                         </div>
                         <div class="menu-item reveal-up" style="transition-delay: 0.1s;">
-                           <img src="./assets/wave-wings-bucket.jpg" width="400" alt="Wave Wings Bucket" class="menu-img">
+                           <img src="public/wave-wings-bucket.jpg" width="400" alt="Wave Wings Bucket" class="menu-img">
                             <div class="menu-info">
                                 <div class="menu-header"><span class="menu-title">Wave Wings Bucket</span></div>
                                 <p class="muted">Crispy wings in signature smoky BBQ glaze.</p>
                             </div>
                         </div>
                         <div class="menu-item reveal-up" style="transition-delay: 0.2s;">
-                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400" alt="Grilled Tilapia" class="menu-img">
+                            <img src="public/grilled-tilapia.jpg" width="400" alt="Grilled Tilapia" class="menu-img">
                             <div class="menu-info">
                                 <div class="menu-header"><span class="menu-title">Grilled Tilapia</span></div>
                                 <p class="muted">Whole tilapia with chips and coleslaw.</p>
                             </div>
                         </div>
                         <div class="menu-item reveal-up" style="transition-delay: 0.3s;">
-                            <img src="https://images.unsplash.com/photo-1555992336-03a23c881c5a?w=400" alt="Beef Ribs" class="menu-img">
+                            <img src="public/beef-ribs.jpg" width="400" alt="Beef Ribs" class="menu-img">
                             <div class="menu-info">
                                 <div class="menu-header"><span class="menu-title">Beef Ribs</span></div>
                                 <p class="muted">Slow-cooked, charcoal-finished, peri-peri glaze.</p>
                             </div>
                         </div>
                         <div class="menu-item reveal-up" style="transition-delay: 0.4s;">
-                            <img src="https://images.unsplash.com/photo-1499028344343-cd173ffc68a9?w=400" alt="Rooftop Platter (sharing)" class="menu-img">
+                            <img src="public/rooftop-Platter.jpg" width="400" alt="Rooftop Platter (sharing)" class="menu-img">
                             <div class="menu-info">
                                 <div class="menu-header"><span class="menu-title">Rooftop Platter (sharing)</span></div>
                                 <p class="muted">Mix of grilled meats, wings, sausages and fries for 4.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item reveal-up" style="transition-delay: 0.4s;">
+                            <img src="public/ugali-nyama.jpg" width="400" alt="Ugali Nyama" class="menu-img">
+                            <div class="menu-info">
+                                <div class="menu-header"><span class="menu-title">Ugali Nyama</span></div>
+                                <p class="muted">Stewed meat with ugali and vegetables.</p>
                             </div>
                         </div>
                     </div>
@@ -840,9 +875,9 @@
                         <div class="menu-item"><img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=400" alt="Cocktail" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Nairobi Nights</span></div><p class="muted">Gin, elderflower, cucumber, tonic, fresh mint.</p></div></div>
                         <div class="menu-item"><img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=400" alt="Cocktail" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Rooftop Sunset</span></div><p class="muted">Tequila, passionfruit, grenadine, lime salt rim.</p></div></div>
                         <div class="menu-item"><img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400" alt="Cocktail" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Kìrìnyaga Mule</span></div><p class="muted">Vodka, fresh ginger beer, lime, bitters.</p></div></div>
-                        <div class="menu-item"><img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=400" alt="Cocktail" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Espresso Martini</span></div><p class="muted">Vodka, espresso, coffee liqueur, vanilla.</p></div></div>
+                        <div class="menu-item"><img src="https://images.unsplash.com/photo-1587223962930-cb7f31384c19?w=400" alt="Cocktail" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Espresso Martini</span></div><p class="muted">Vodka, espresso, coffee liqueur, vanilla.</p></div></div>
                         <div class="menu-item"><img src="https://images.unsplash.com/photo-1560512823-829485b8bf24?w=400" alt="Cocktail" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Negroni Classic</span></div><p class="muted">Gin, Campari, sweet vermouth, orange peel.</p></div></div>
-                        <div class="menu-item"><img src="https://images.unsplash.com/photo-1587223075055-82e9a937ddff?w=400" alt="Cocktail" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Passion Mojito</span></div><p class="muted">White rum, passion fruit, mint, lime, soda.</p></div></div>
+                        <div class="menu-item"><img src="https://images.unsplash.com/photo-1609951651556-5334e2706168?w=400" alt="Cocktail" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Passion Mojito</span></div><p class="muted">White rum, passion fruit, mint, lime, soda.</p></div></div>
                     </div>
                 </div>
             </div>
@@ -863,11 +898,11 @@
                         <div class="menu-item"><img src="https://images.unsplash.com/photo-1615332579037-3c44b3660b53?w=400" alt="Captain Morgan" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Captain Morgan Spiced</span></div><p class="muted">Spiced Gold Rum.</p></div></div>
                         <div class="menu-item"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400" alt="Kenya Kane" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Kenya Cane</span></div><p class="muted">Smooth local spirit.</p></div></div>
                         <!-- Beers -->
-                        <div class="menu-item"><img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=400" alt="Tusker" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Tusker Lager</span></div><p class="muted">Ice cold.</p></div></div>
-                        <div class="menu-item"><img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=400" alt="Guinness" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Guinness Draught</span></div><p class="muted">Ice cold.</p></div></div>
+                        <div class="menu-item"><img src="https://plus.unsplash.com/premium_photo-1733342403779-a850e80de8f2?w=400" alt="Tusker" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Tusker Lager</span></div><p class="muted">Ice cold.</p></div></div>
+                        <div class="menu-item"><img src="https://images.unsplash.com/photo-1710608175294-cede8ebda789?w=400" alt="Guinness" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Guinness Draught</span></div><p class="muted">Ice cold.</p></div></div>
                         <div class="menu-item"><img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400" alt="White Cap" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">White Cap Lager</span></div><p class="muted">Ice cold.</p></div></div>
                         <!-- Wines -->
-                        <div class="menu-item"><img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=400" alt="Wine" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">House Red Wine</span></div><p class="muted">By the glass or bottle.</p></div></div>
+                        <div class="menu-item"><img src="https://images.unsplash.com/photo-1641759756543-20168fcab299?w=400" alt="Wine" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">House Red Wine</span></div><p class="muted">By the glass or bottle.</p></div></div>
                         <div class="menu-item"><img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=400" alt="Wine" class="menu-img"><div class="menu-info"><div class="menu-header"><span class="menu-title">Crisp White Wine</span></div><p class="muted">By the glass or bottle.</p></div></div>
                     </div>
                 </div>
@@ -891,7 +926,7 @@
             <p class="muted" style="text-align: center; margin-top: 40px; font-size: 14px;">Full menu in-house · Dine-in & takeaway</p>
         </div>
     </section>
-
+?
     <!-- VIP & BOOKINGS -->
     <section class="section-padding" id="vip" style="background: #13131a;">
         <div class="container relative">
@@ -1200,15 +1235,15 @@
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">The Wave View</div></div>
                 </div>
                 <div class="masonry-item" data-category="food">
-                    <img src="/hennessy-bottles.jpg" alt="Drinks" loading="lazy">
+                    <img src="public/hennessy-bottles.jpg" alt="Drinks" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Signature Pours</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/martell.jpg" alt="Nights" loading="lazy">
+                    <img src="public/martell.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Bottle Service</div></div>
                 </div>
                 <div class="masonry-item" data-category="vibe">
-                    <img src="/johnnie-walker.jpg" alt="Vibe" loading="lazy">
+                    <img src="public/johnnie-walker.jpg" alt="Vibe" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Premium Nights</div></div>
                 </div>
                 <div class="masonry-item" data-category="food">
@@ -1216,7 +1251,7 @@
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Cocktail Hour</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/djs.jpg" alt="Nights" loading="lazy">
+                    <img src="public/djs.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Live DJs</div></div>
                 </div>
                 <div class="masonry-item" data-category="food">
@@ -1244,23 +1279,23 @@
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Nyama Season</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/smoke-walker.jpg" alt="Nights" loading="lazy">
+                    <img src="public/smoke-walker.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Smoke & Spirit</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/girls-walker-night.jpg" alt="Nights" loading="lazy">
+                    <img src="public/girls-walker-night.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Girls Night Out</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/event-screen-night.jpg" alt="Nights" loading="lazy">
+                    <img src="public/event-screen-night.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Event Vibes</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/glenmorangie-neon.jpg" alt="Nights" loading="lazy">
+                    <img src="public/glenmorangie-neon.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Neon Glow</div></div>
                 </div>
                 <div class="masonry-item" data-category="nights">
-                    <img src="/hennessy-neon.jpg" alt="Nights" loading="lazy">
+                    <img src="public/hennessy-neon.jpg" alt="Nights" loading="lazy">
                     <div class="masonry-overlay"><i class="fa-solid fa-plus"></i><div class="masonry-caption">Hennessy Nights</div></div>
                 </div>
             </div>
@@ -1490,7 +1525,7 @@
                     <div style="display: flex; gap: 24px; font-size: 24px;">
                         <a href="https://www.facebook.com/thewavesportslounge" target="_blank" style="color: var(--muted); transition: 0.3s;" onmouseover="this.style.color='#1877F2'" onmouseout="this.style.color='var(--muted)'"><i class="fa-brands fa-facebook"></i></a>
                         <a href="#" style="color: var(--muted); transition: 0.3s;" onmouseover="this.style.color='#E4405F'" onmouseout="this.style.color='var(--muted)'"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.tiktok.com/discover/waves-lounge-kerugoya" target="_blank" style="color: var(--muted); transition: 0.3s;" onmouseover="this.style.color='#000'; text-shadow: 0 0 2px #fff;" onmouseout="this.style.color='var(--muted)'; text-shadow: none;"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.tiktok.com/discover/waves-lounge-kerugoya" target="_blank" style="color: var(--muted); transition: 0.3s;" onmouseover="this.style.color='#000'; this.style.textShadow='0 0 2px #fff';" onmouseout="this.style.color='#7a7a8a'; this.style.textShadow='none';"><i class="fa-brands fa-tiktok"></i></a>
                         <a href="#" style="color: var(--muted); transition: 0.3s;" onmouseover="this.style.color='#1DA1F2'" onmouseout="this.style.color='var(--muted)'"><i class="fa-brands fa-twitter"></i></a>
                     </div>
                 </div>
@@ -2000,5 +2035,6 @@
 
     });
     </script>
+    <script type="module" src="/src/main.js"></script> 
 </body>
 </html>
